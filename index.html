@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>e-smart</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@200;300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#020b18;--bg2:#071222;--bg3:#0b1a2e;--card:#0d1f35;
+  --border:#1a3550;--border2:#254a6e;
+  --accent:#00d4ff;--accent2:#7b2fff;--accent3:#00ff9d;
+  --warn:#ffb800;--danger:#ff4757;
+  --text:#e8f4ff;--text2:#8aafc8;--text3:#4d718f;
+  --radius:8px;--radius-lg:12px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:'Exo 2',sans-serif}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+.hidden{display:none!important}
+.orb{font-family:'Orbitron',monospace}
+.grad-text{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.3;pointer-events:none}
+.tag{display:inline-block;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+.tag-cyan{background:rgba(0,212,255,.08);color:var(--accent);border:1px solid rgba(0,212,255,.2)}
+.tag-purple{background:rgba(123,47,255,.08);color:#a87fff;border:1px solid rgba(123,47,255,.2)}
+.tag-green{background:rgba(0,255,157,.08);color:var(--accent3);border:1px solid rgba(0,255,157,.2)}
+.tag-amber{background:rgba(255,184,0,.08);color:var(--warn);border:1px solid rgba(255,184,0,.2)}
+.tag-red{background:rgba(255,71,87,.08);color:var(--danger);border:1px solid rgba(255,71,87,.2)}
+.btn{display:inline-block;padding:11px 26px;border-radius:4px;font-size:.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all .2s;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#020b18}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:rgba(0,212,255,.08)}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.3);color:var(--danger)}
+.btn-danger:hover{background:rgba(255,71,87,.2)}
+.btn-sm{padding:7px 16px;font-size:.72rem}
+.section-tag{display:inline-block;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,212,255,.25);padding:5px 14px;border-radius:2px;margin-bottom:1rem}
+.section-title{font-family:'Orbitron',monospace;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;margin-bottom:1rem}
+.section-desc{color:var(--text2);font-weight:300;max-width:520px;margin:0 auto;line-height:1.8}
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.fade-up{animation:fadeUp .5s ease both}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+#mainNav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(2,11,24,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);height:66px;
+  display:flex;align-items:center;padding:0 1.5rem;
+}
+.nav-inner{max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;flex-shrink:0}
+.nav-logo small{display:block;font-size:.4rem;letter-spacing:6px;color:var(--accent3);-webkit-text-fill-color:var(--accent3);margin-top:2px}
+#navLinks{display:flex;gap:0;list-style:none;flex-wrap:nowrap;overflow:hidden}
+#navLinks li a{padding:.45rem .7rem;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);transition:color .2s;white-space:nowrap;display:block}
+#navLinks li a:hover,#navLinks li a.active{color:var(--accent)}
+#navLinks li a.active{border-bottom:2px solid var(--accent)}
+.nav-actions{display:flex;gap:.6rem;align-items:center;flex-shrink:0}
+.nav-portal-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:7px 14px;border-radius:4px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.nav-portal-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#020b18;padding:8px 18px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);z-index:899;padding:1rem}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:.75rem 1rem;font-size:.85rem;color:var(--text2);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:1px}
+.mobile-menu a:hover{color:var(--accent)}
+@media(max-width:900px){#navLinks{display:none}.hamburger{display:flex}}
+
+/* ═══════════════════════════════════════════
+   SITE VIEW (public-facing pages)
+═══════════════════════════════════════════ */
+#siteView{padding-top:66px;min-height:100vh}
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* ── HOME PAGE ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:5rem 1.5rem 4rem;text-align:center}
+.hero-glow{position:absolute;width:800px;height:800px;background:radial-gradient(circle,rgba(0,212,255,.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(0,212,255,.3);padding:7px 18px;border-radius:2px;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:2rem}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(3rem,10vw,6.5rem);font-weight:900;line-height:.95;margin-bottom:1.5rem;background:linear-gradient(175deg,#fff 0%,rgba(0,212,255,.9) 55%,rgba(123,47,255,.8) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-tagline{font-size:clamp(1rem,2vw,1.15rem);color:var(--text2);font-weight:300;line-height:1.9;max-width:560px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 1.5rem}
+.stats-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-item{text-align:center;padding:.75rem}
+.stat-item:not(:last-child){border-right:1px solid var(--border)}
+.stat-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:.2rem}
+.stat-lbl{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text2)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.e-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden;transition:border-color .3s,transform .25s,box-shadow .3s}
+.e-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.e-card:hover::before{transform:scaleX(1)}
+.e-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,212,255,.12)}
+.e-card-icon{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.15)}
+.e-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;font-family:'Orbitron',monospace;letter-spacing:.5px}
+.e-card p{font-size:.83rem;color:var(--text2);line-height:1.7}
+.e-card .card-link{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.section-wrap{padding:5rem 1.5rem}
+.section-alt{background:var(--bg2)}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:3rem}
+.cta-band{background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(123,47,255,.07));border:1px solid rgba(0,212,255,.12);border-radius:var(--radius-lg);padding:4rem 2rem;text-align:center}
+.cta-band h2{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1rem}
+.cta-band p{color:var(--text2);max-width:480px;margin:0 auto 2rem;line-height:1.8}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ── GENERIC CONTENT PAGE ── */
+.content-page-hero{padding:6.5rem 1.5rem 3.5rem;background:var(--bg2);text-align:center;position:relative;overflow:hidden}
+.content-page-hero h1{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.75rem}
+.content-page-hero p{color:var(--text2);max-width:500px;margin:0 auto;font-weight:300;line-height:1.8}
+.content-body{max-width:1280px;margin:0 auto;padding:4rem 1.5rem}
+.content-body h2{font-family:'Orbitron',monospace;font-size:1.2rem;margin:2rem 0 1rem;color:var(--accent)}
+.content-body h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem}
+.content-body p{color:var(--text2);line-height:1.85;margin-bottom:1rem;font-weight:300}
+.content-body ul{padding-left:1.25rem;margin-bottom:1rem}
+.content-body ul li{color:var(--text2);line-height:1.8;font-weight:300;margin-bottom:.35rem}
+.content-body strong{color:var(--text)}
+.content-body a{color:var(--accent)}
+.content-body img{border-radius:var(--radius-lg);margin:1.5rem 0}
+.content-body .highlight-box{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0}
+
+/* ── BLOG PAGE ── */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
+.blog-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.blog-card-top{height:5px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.blog-card-body{padding:1.5rem}
+.blog-card-cat{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem;display:block}
+.blog-card-body h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;line-height:1.45}
+.blog-card-body p{font-size:.8rem;color:var(--text2);line-height:1.6}
+.blog-card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;font-size:.7rem;color:var(--text3)}
+.blog-card-meta .read-more{color:var(--accent)}
+
+/* ── SERVICES PAGE ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .25s,box-shadow .3s}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,212,255,.12)}
+.service-num{font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:900;color:rgba(0,212,255,.1);line-height:1;margin-bottom:.5rem}
+.service-card h3{font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.service-card p{font-size:.84rem;color:var(--text2);line-height:1.7;margin-bottom:1rem}
+.service-price{font-family:'Orbitron',monospace;font-size:.95rem;color:var(--accent3);margin-bottom:1.5rem}
+.service-features{list-style:none;margin-bottom:1.5rem}
+.service-features li{font-size:.8rem;color:var(--text2);padding:4px 0;display:flex;gap:7px}
+.service-features li::before{content:'▸';color:var(--accent);flex-shrink:0}
+
+/* ── PORTFOLIO PAGE ── */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.portfolio-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:border-color .3s,transform .25s,box-shadow .3s}
+.portfolio-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,212,255,.12)}
+.pf-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.pf-body{padding:1.5rem}
+.pf-body h3{font-size:.98rem;font-weight:700;margin-bottom:.5rem}
+.pf-body p{font-size:.83rem;color:var(--text2);line-height:1.65;margin-bottom:1rem}
+.pf-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.pf-meta{margin-top:.9rem;display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:var(--text3);padding-top:.9rem;border-top:1px solid var(--border)}
+
+/* ── CONTACT PAGE ── */
+.contact-layout{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;align-items:start}
+.contact-info-list{display:flex;flex-direction:column;gap:1rem}
+.ci-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.ci-card:hover{border-color:var(--accent)}
+.ci-card h4{font-family:'Orbitron',monospace;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.ci-card p,.ci-card a{font-size:.85rem;color:var(--text2);line-height:1.6}
+.contact-form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem}
+.contact-form-card h2{font-family:'Orbitron',monospace;font-size:.85rem;letter-spacing:2px;color:var(--accent);margin-bottom:1.5rem;text-transform:uppercase}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:10px 13px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238aafc8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.success-banner{display:none;background:rgba(0,255,157,.05);border:1px solid rgba(0,255,157,.2);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-top:1rem}
+.success-banner h3{color:var(--accent3);font-size:.95rem;margin-bottom:.3rem}
+.success-banner p{font-size:.82rem;color:var(--text2)}
+
+/* ── BOOKINGS PAGE ── */
+.bookings-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.slot{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.1rem;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.65rem;cursor:pointer;transition:all .2s}
+.slot:hover:not(.slot-booked){border-color:var(--accent);background:rgba(0,212,255,.04)}
+.slot.slot-selected{border-color:var(--accent);background:rgba(0,212,255,.06)}
+.slot.slot-booked{opacity:.45;cursor:not-allowed}
+.slot-info h4{font-size:.87rem;margin-bottom:2px}
+.slot-info p{font-size:.72rem;color:var(--text2)}
+.slot-badge{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+.slot-open{background:rgba(0,255,157,.07);color:var(--accent3);border:1px solid rgba(0,255,157,.2)}
+.slot-booked-badge{background:rgba(255,71,87,.07);color:var(--danger);border:1px solid rgba(255,71,87,.2)}
+
+/* ── SUBSCRIPTIONS PAGE ── */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:start}
+.plan-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;position:relative;transition:border-color .3s,transform .25s}
+.plan-card:hover{border-color:var(--accent2)}
+.plan-card.plan-featured{border-color:var(--accent);background:var(--card);transform:scale(1.03)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#020b18;font-size:.6rem;letter-spacing:2px;padding:4px 14px;border-radius:2px;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.plan-name{font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:3px;color:var(--text2);text-transform:uppercase;margin-bottom:.9rem}
+.plan-price{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:700;margin-bottom:.2rem}
+.plan-price span{font-size:.9rem;font-weight:400;color:var(--text2)}
+.plan-period{font-size:.7rem;color:var(--text2);margin-bottom:1.5rem}
+.plan-features{list-style:none;text-align:left;margin-bottom:1.75rem;display:flex;flex-direction:column;gap:.5rem}
+.plan-features li{font-size:.8rem;color:var(--text2);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.plan-features li .chk{color:var(--accent3);flex-shrink:0}
+.plan-features li .nope{color:var(--text3);flex-shrink:0}
+.plan-btn{width:100%;padding:12px;border-radius:4px;font-family:'Exo 2',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.plan-btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text2);transition:all .2s}
+.plan-btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.plan-btn-filled{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#020b18}
+
+/* ── CLIENT PORTAL ── */
+.portal-wrap{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:4rem 1.5rem;position:relative}
+.auth-card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;position:relative}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.auth-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.5rem;letter-spacing:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin-bottom:.4rem}
+.auth-sub{text-align:center;font-size:.8rem;color:var(--text2);margin-bottom:1.75rem}
+.auth-tabs{display:flex;margin-bottom:1.75rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.auth-tab{flex:1;padding:9px;text-align:center;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;color:var(--text2);background:transparent;border:none;font-family:'Exo 2',sans-serif}
+.auth-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#020b18;font-weight:700}
+.auth-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#020b18;padding:12px;border-radius:4px;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;margin-top:.5rem}
+.auth-switch{text-align:center;font-size:.78rem;color:var(--text2);margin-top:1.25rem}
+.auth-switch a{color:var(--accent);cursor:pointer}
+.dash-header-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.dash-user{display:flex;align-items:center;gap:.9rem}
+.dash-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:#020b18;font-family:'Orbitron',monospace;flex-shrink:0}
+.dash-name{font-size:.92rem;font-weight:600}
+.dash-role{font-size:.68rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase}
+.dash-nav-pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.dpill{background:transparent;border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:4px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s;font-family:'Exo 2',sans-serif}
+.dpill:hover,.dpill.active{border-color:var(--accent);color:var(--accent)}
+.logout-btn{background:transparent;border:1px solid rgba(255,71,87,.3);color:var(--danger);padding:6px 14px;border-radius:4px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.logout-btn:hover{background:rgba(255,71,87,.08)}
+.dash-content{max-width:1280px;margin:0 auto;padding:2rem 1.5rem}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.metric-lbl{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:.4rem}
+.metric-val{font-family:'Orbitron',monospace;font-size:1.7rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.metric-sub{font-size:.7rem;color:var(--text3);margin-top:3px}
+.dash-2col{display:grid;grid-template-columns:2fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.dash-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.dash-panel h3{font-family:'Orbitron',monospace;font-size:.7rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:1.25rem}
+.proj-row{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.proj-row:last-child{border-bottom:none}
+.proj-name{font-size:.85rem;font-weight:600;flex:1;min-width:100px}
+.proj-type{font-size:.7rem;color:var(--text2)}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;width:100px;flex-shrink:0}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.prog-pct{font-size:.72rem;color:var(--accent);white-space:nowrap;min-width:30px;text-align:right}
+.inv-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.inv-row:last-child{border-bottom:none}
+.inv-num{font-weight:600}
+.inv-type{font-size:.7rem;color:var(--text2)}
+.inv-amt{font-family:'Orbitron',monospace;font-size:.82rem;text-align:right}
+.inv-status{font-size:.58rem;letter-spacing:1px;padding:2px 8px;border-radius:2px;text-transform:uppercase;display:block;margin-top:2px}
+.inv-paid{background:rgba(0,255,157,.07);color:var(--accent3)}
+.inv-pending{background:rgba(255,184,0,.07);color:var(--warn)}
+.notif-item{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot{width:7px;height:7px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.notif-text{font-size:.8rem;color:var(--text2);line-height:1.5}
+.notif-time{font-size:.65rem;color:var(--text3);margin-top:2px}
+.qa-grid{display:flex;flex-direction:column;gap:.6rem}
+.qa-btn{background:transparent;border:1px solid var(--border);color:var(--text2);padding:10px 14px;border-radius:4px;font-size:.75rem;letter-spacing:.5px;text-align:left;transition:all .2s;font-family:'Exo 2',sans-serif;display:block;width:100%}
+.qa-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:768px){.contact-layout,.bookings-layout,.dash-2col,.form-row{grid-template-columns:1fr}.stats-inner{grid-template-columns:1fr 1fr}}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:3.5rem 1.5rem 1.75rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem}
+.footer-brand p{font-size:.83rem;color:var(--text2);line-height:1.8;margin-top:.9rem;max-width:270px}
+.footer-col h4{font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul a{font-size:.82rem;color:var(--text2);transition:color .2s;cursor:pointer}
+.footer-col ul a:hover{color:var(--accent)}
+.footer-bottom{max-width:1280px;margin:0 auto;border-top:1px solid var(--border);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.footer-copy{font-size:.72rem;color:var(--text3)}
+.footer-social{display:flex;gap:.6rem}
+.soc{width:32px;height:32px;border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s}
+.soc:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ═══════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════ */
+#adminView{display:none;padding-top:66px;min-height:100vh;background:var(--bg)}
+.admin-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;position:sticky;top:66px;z-index:80}
+.admin-bar-left{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.admin-bar h2{font-family:'Orbitron',monospace;font-size:.75rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+.admin-tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.atab{background:transparent;border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:4px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s;font-family:'Exo 2',sans-serif}
+.atab:hover,.atab.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.06)}
+.admin-content{max-width:1280px;margin:0 auto;padding:2rem 1.5rem}
+
+/* Admin: Pages list */
+.admin-section{display:none}
+.admin-section.active{display:block}
+.pages-list{display:flex;flex-direction:column;gap:.75rem}
+.page-row{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;transition:border-color .2s}
+.page-row:hover{border-color:var(--border2)}
+.page-row-icon{font-size:1.3rem;flex-shrink:0}
+.page-row-info{flex:1;min-width:120px}
+.page-row-title{font-size:.92rem;font-weight:600;margin-bottom:2px}
+.page-row-slug{font-size:.7rem;color:var(--text2);font-family:monospace}
+.page-row-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.page-system-badge{font-size:.58rem;letter-spacing:1px;padding:2px 8px;border-radius:2px;background:rgba(123,47,255,.1);color:#a87fff;border:1px solid rgba(123,47,255,.2);text-transform:uppercase}
+
+/* Admin: Editor */
+.editor-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start}
+.editor-main{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem}
+.editor-sidebar{display:flex;flex-direction:column;gap:1rem}
+.editor-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.editor-panel h4{font-family:'Orbitron',monospace;font-size:.65rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+.editor-toolbar{display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px 4px 0 0;border-bottom:none}
+.toolbar-btn{background:transparent;border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:3px;font-size:.75rem;font-weight:600;transition:all .2s;font-family:'Exo 2',sans-serif;min-width:30px}
+.toolbar-btn:hover{border-color:var(--accent);color:var(--accent)}
+#editorArea{width:100%;min-height:380px;background:var(--bg3);border:1px solid var(--border);border-radius:0 0 4px 4px;padding:1rem;color:var(--text);font-family:'Exo 2',sans-serif;font-size:.88rem;line-height:1.7;resize:vertical;outline:none;transition:border-color .2s}
+#editorArea:focus{border-color:var(--accent)}
+.preview-frame{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;min-height:200px;font-size:.84rem;color:var(--text2);line-height:1.75}
+.preview-frame h1{font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--accent);margin-bottom:.75rem}
+.preview-frame h2{font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent2);margin:.9rem 0 .4rem}
+.preview-frame h3{font-size:.92rem;font-weight:700;margin:.75rem 0 .3rem;color:var(--text)}
+.preview-frame p{margin-bottom:.6rem}
+.preview-frame ul{padding-left:1.1rem;margin-bottom:.6rem}
+.preview-frame strong{color:var(--text);font-weight:700}
+.preview-frame em{font-style:italic;color:var(--text)}
+.preview-frame a{color:var(--accent)}
+.preview-frame blockquote{border-left:3px solid var(--accent);padding-left:1rem;color:var(--text2);font-style:italic;margin:.75rem 0}
+@media(max-width:900px){.editor-layout{grid-template-columns:1fr}}
+
+/* Admin: Settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.settings-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem}
+.settings-panel h3{font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem}
+@media(max-width:768px){.settings-grid{grid-template-columns:1fr}}
+
+/* Admin: Media */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
+.media-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:border-color .2s}
+.media-item:hover{border-color:var(--accent)}
+.media-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--bg2)}
+.media-name{padding:.4rem .6rem;font-size:.65rem;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Admin: Nav editor */
+.nav-editor-list{display:flex;flex-direction:column;gap:.6rem}
+.nav-item-row{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;cursor:grab}
+.nav-item-row:active{cursor:grabbing;opacity:.7}
+.drag-handle{color:var(--text3);font-size:1.1rem;flex-shrink:0}
+.nav-item-label{flex:1;font-size:.85rem}
+.nav-item-slug{font-size:.72rem;color:var(--text2);font-family:monospace}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,11,24,.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.hidden{display:none!important}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;width:100%;max-width:540px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.modal-title{font-family:'Orbitron',monospace;font-size:.85rem;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;border:1px solid var(--border);color:var(--text2);width:28px;height:28px;border-radius:4px;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{border-color:var(--danger);color:var(--danger)}
+.modal-actions{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap}
+
+/* Toast */
+#toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.toast-msg{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1.25rem;font-size:.82rem;display:flex;align-items:center;gap:.6rem;animation:fadeUp .3s ease;max-width:320px}
+.toast-success{border-color:rgba(0,255,157,.3);color:var(--accent3)}
+.toast-error{border-color:rgba(255,71,87,.3);color:var(--danger)}
+.toast-info{border-color:rgba(0,212,255,.3);color:var(--accent)}
+
+/* Admin fab */
+#adminFab{position:fixed;bottom:1.5rem;left:1.5rem;z-index:800;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);color:var(--accent);padding:9px 16px;border-radius:4px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;font-family:'Exo 2',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+#adminFab:hover{background:rgba(0,212,255,.2)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo orb" onclick="navigateTo('home')" style="cursor:pointer">
+      e-smart<small>// digital ecosystem</small>
+    </div>
+    <ul id="navLinks"></ul>
+    <div class="nav-actions">
+      <button class="nav-portal-btn" onclick="navigateTo('portal')">Client Portal</button>
+      <button class="nav-cta" onclick="navigateTo('services')">Get Started</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<!-- ═══════════ SITE VIEW ═══════════ -->
+<div id="siteView"></div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="siteFooter">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="orb grad-text" style="font-size:1.2rem;font-weight:900;letter-spacing:4px;display:block">e-smart</span>
+      <p id="footerDesc">A full-spectrum digital ecosystem — apps, services, knowledge, and connection. Built for the future.</p>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+        <span class="tag tag-cyan" id="footerLocation">Nakuru, Kenya</span>
+        <span class="tag tag-green">Est. 2024</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul id="footerPlatformLinks"></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul id="footerCompanyLinks"></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a onclick="navigateTo('portal')">Client Portal</a></li>
+        <li><a onclick="switchPortalTab('register');navigateTo('portal')">Register</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" id="footerCopy">© 2025 e-smart. All rights reserved.</span>
+    <div class="footer-social">
+      <div class="soc">in</div><div class="soc">tw</div><div class="soc">gh</div>
+      <div class="soc">yt</div><div class="soc">wa</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ ADMIN PANEL ═══════════ -->
+<div id="adminView">
+  <div class="admin-bar">
+    <div class="admin-bar-left">
+      <span class="orb" style="font-size:.8rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px">e-smart</span>
+      <span style="color:var(--text3);font-size:.8rem">/</span>
+      <h2>Admin Panel</h2>
+    </div>
+    <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+      <div class="admin-tabs">
+        <button class="atab active" onclick="openAdminTab('pages',this)">Pages</button>
+        <button class="atab" onclick="openAdminTab('nav',this)">Navigation</button>
+        <button class="atab" onclick="openAdminTab('media',this)">Media</button>
+        <button class="atab" onclick="openAdminTab('settings',this)">Settings</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="exitAdmin()">← View Site</button>
+    </div>
+  </div>
+  <div class="admin-content">
+
+    <!-- PAGES TAB -->
+    <div class="admin-section active" id="adminPages">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+        <div>
+          <h3 class="orb" style="font-size:.9rem;color:var(--text);letter-spacing:1px">All Pages</h3>
+          <p style="font-size:.78rem;color:var(--text2);margin-top:3px">Add, edit, reorder or delete pages. System pages can be edited but not deleted.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openNewPageModal()">+ New Page</button>
+      </div>
+      <div class="pages-list" id="adminPagesList"></div>
+    </div>
+
+    <!-- EDITOR TAB (hidden initially) -->
+    <div class="admin-section" id="adminEditor">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="backToPages()">← Back to Pages</button>
+        <h3 class="orb" style="font-size:.88rem;color:var(--text);letter-spacing:1px" id="editorPageTitle">Edit Page</h3>
+        <span class="tag tag-cyan" id="editorPageSlug" style="font-family:monospace"></span>
+      </div>
+      <div class="editor-layout">
+        <div class="editor-main">
+          <div class="form-group" style="margin-bottom:1rem">
+            <label>Page Title</label>
+            <input type="text" id="editTitle" placeholder="Page title shown in browser & heading"/>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem">
+            <label>Page Subtitle / Description</label>
+            <input type="text" id="editSubtitle" placeholder="Short description shown under the title"/>
+          </div>
+          <div class="form-group" style="margin-bottom:.5rem">
+            <label>Page Content (Markdown-style)</label>
+          </div>
+          <div class="editor-toolbar">
+            <button class="toolbar-btn" onclick="insertMd('**','**')" title="Bold"><b>B</b></button>
+            <button class="toolbar-btn" onclick="insertMd('*','*')" title="Italic"><i>I</i></button>
+            <button class="toolbar-btn" onclick="insertMd('# ','')" title="H1">H1</button>
+            <button class="toolbar-btn" onclick="insertMd('## ','')" title="H2">H2</button>
+            <button class="toolbar-btn" onclick="insertMd('### ','')" title="H3">H3</button>
+            <button class="toolbar-btn" onclick="insertMd('- ','')" title="List item">• List</button>
+            <button class="toolbar-btn" onclick="insertMd('[Link](',')')" title="Link">🔗</button>
+            <button class="toolbar-btn" onclick="insertMd('> ','')" title="Quote">❝</button>
+            <button class="toolbar-btn" onclick="insertMd('\n---\n','')" title="Divider">—</button>
+          </div>
+          <textarea id="editorArea" placeholder="Write your page content here using markdown...&#10;&#10;# Big Heading&#10;## Smaller Heading&#10;### Sub-heading&#10;&#10;Normal paragraph text here.&#10;&#10;**Bold text** and *italic text*&#10;&#10;- Bullet point one&#10;- Bullet point two&#10;&#10;> Blockquote / highlight text" oninput="updatePreview()"></textarea>
+          <div style="display:flex;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="savePage()">💾 Save Page</button>
+            <button class="btn btn-ghost btn-sm" onclick="togglePreview()" id="previewToggleBtn">👁 Show Preview</button>
+          </div>
+        </div>
+        <div class="editor-sidebar">
+          <div class="editor-panel">
+            <h4>Page Options</h4>
+            <div class="form-group">
+              <label>Page Icon (emoji)</label>
+              <input type="text" id="editIcon" placeholder="📄" maxlength="4"/>
+            </div>
+            <div class="form-group">
+              <label>Category / Tag</label>
+              <input type="text" id="editCategory" placeholder="e.g. Services, Blog, Info"/>
+            </div>
+            <div class="form-group">
+              <label>Show In Navigation</label>
+              <select id="editShowNav">
+                <option value="1">Yes — show in nav</option>
+                <option value="0">No — hidden from nav</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Show In Footer</label>
+              <select id="editShowFooter">
+                <option value="1">Yes — show in footer</option>
+                <option value="0">No — hidden from footer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Page Layout</label>
+              <select id="editLayout">
+                <option value="content">Standard Content Page</option>
+                <option value="cards">Cards Grid Layout</option>
+                <option value="blog">Blog / Articles Layout</option>
+                <option value="contact">Contact Form Layout</option>
+                <option value="services">Services Layout</option>
+                <option value="portfolio">Portfolio Layout</option>
+              </select>
+            </div>
+          </div>
+          <div class="editor-panel" id="previewPanel" style="display:none">
+            <h4>Live Preview</h4>
+            <div class="preview-frame" id="previewContent"></div>
+          </div>
+          <div class="editor-panel">
+            <h4>Page Stats</h4>
+            <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;color:var(--text2)">
+              <div style="display:flex;justify-content:space-between"><span>Words</span><span id="wordCount" style="color:var(--accent)">0</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Characters</span><span id="charCount" style="color:var(--accent)">0</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Last saved</span><span id="lastSaved" style="color:var(--text3)">Not yet</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TAB -->
+    <div class="admin-section" id="adminNav">
+      <div style="margin-bottom:1.5rem">
+        <h3 class="orb" style="font-size:.9rem;color:var(--text);letter-spacing:1px;margin-bottom:.3rem">Navigation Editor</h3>
+        <p style="font-size:.78rem;color:var(--text2)">Drag to reorder. Toggle visibility. Changes save automatically.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start">
+        <div>
+          <p style="font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem">Navigation Items</p>
+          <div class="nav-editor-list" id="navEditorList"></div>
+        </div>
+        <div class="editor-panel">
+          <h4>Nav Preview</h4>
+          <div style="background:rgba(2,11,24,.6);border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap" id="navPreview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA TAB -->
+    <div class="admin-section" id="adminMedia">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+        <div>
+          <h3 class="orb" style="font-size:.9rem;color:var(--text);letter-spacing:1px">Media Library</h3>
+          <p style="font-size:.78rem;color:var(--text2);margin-top:3px">Add emoji icons and image URLs for use in pages.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openMediaModal()">+ Add Media</button>
+      </div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="admin-section" id="adminSettings">
+      <div style="margin-bottom:1.5rem">
+        <h3 class="orb" style="font-size:.9rem;color:var(--text);letter-spacing:1px">Site Settings</h3>
+        <p style="font-size:.78rem;color:var(--text2);margin-top:3px">Manage global site information, contact details, and appearance.</p>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-panel">
+          <h3>Site Identity</h3>
+          <div class="form-group"><label>Site Name</label><input type="text" id="settingSiteName" placeholder="e-smart"/></div>
+          <div class="form-group"><label>Tagline</label><input type="text" id="settingTagline" placeholder="Digital Ecosystem Platform"/></div>
+          <div class="form-group"><label>Footer Description</label><textarea id="settingFooterDesc" style="min-height:70px"></textarea></div>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings('identity')">Save Identity</button>
+        </div>
+        <div class="settings-panel">
+          <h3>Contact Info</h3>
+          <div class="form-group"><label>Email</label><input type="email" id="settingEmail" placeholder="hello@e-smart.co.ke"/></div>
+          <div class="form-group"><label>Phone / WhatsApp</label><input type="text" id="settingPhone" placeholder="+254 700 000 000"/></div>
+          <div class="form-group"><label>Location</label><input type="text" id="settingLocation" placeholder="Nakuru, Kenya"/></div>
+          <div class="form-group"><label>Working Hours</label><input type="text" id="settingHours" placeholder="Mon–Fri 8am–6pm EAT"/></div>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings('contact')">Save Contact Info</button>
+        </div>
+        <div class="settings-panel">
+          <h3>Hero Section</h3>
+          <div class="form-group"><label>Hero Tagline</label><textarea id="settingHeroTagline" style="min-height:70px"></textarea></div>
+          <div class="form-group"><label>Primary CTA Button Text</label><input type="text" id="settingCta1" placeholder="Explore Services"/></div>
+          <div class="form-group"><label>Secondary CTA Button Text</label><input type="text" id="settingCta2" placeholder="View Web Apps"/></div>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings('hero')">Save Hero</button>
+        </div>
+        <div class="settings-panel">
+          <h3>Stats Bar</h3>
+          <div id="statsEditor" style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem"></div>
+          <button class="btn btn-ghost btn-sm" onclick="addStat()">+ Add Stat</button>
+          <button class="btn btn-primary btn-sm" style="margin-left:.5rem" onclick="saveSettings('stats')">Save Stats</button>
+        </div>
+        <div class="settings-panel">
+          <h3>Admin Access</h3>
+          <div class="form-group"><label>Admin Password</label><input type="password" id="settingAdminPass" placeholder="Current password"/></div>
+          <div class="form-group"><label>New Password</label><input type="password" id="settingNewPass" placeholder="New password (min 4 chars)"/></div>
+          <button class="btn btn-primary btn-sm" onclick="changeAdminPass()">Change Password</button>
+          <div class="divider"></div>
+          <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset ALL site data to defaults? This cannot be undone.'))resetSite()">⚠ Reset Site to Defaults</button>
+        </div>
+        <div class="settings-panel">
+          <h3>Export / Import</h3>
+          <p style="font-size:.78rem;color:var(--text2);margin-bottom:1rem;line-height:1.6">Export your entire site content as a JSON backup, or import a previous backup to restore.</p>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <button class="btn btn-outline btn-sm" onclick="exportData()">⬇ Export Site Data (JSON)</button>
+            <label class="btn btn-ghost btn-sm" style="text-align:center;cursor:pointer">
+              ⬆ Import Site Data
+              <input type="file" accept=".json" style="display:none" onchange="importData(event)"/>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ ADMIN FAB ═══════════ -->
+<button id="adminFab" onclick="toggleAdminMode()">⚙ Admin</button>
+
+<!-- ═══════════ MODAL ═══════════ -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT ENGINE
+══════════════════════════════════════════════════════════ -->
+<script>
+// ─────────────────────────────────────────────────────────
+// DEFAULT DATA
+// ─────────────────────────────────────────────────────────
+const DEFAULT_DATA = {
+  settings: {
+    siteName: 'e-smart',
+    tagline: 'Digital Ecosystem Platform',
+    footerDesc: 'A full-spectrum digital ecosystem — apps, services, knowledge, and connection. Built for the future.',
+    email: 'hello@e-smart.co.ke',
+    phone: '+254 700 000 000',
+    location: 'Nakuru, Kenya',
+    hours: 'Mon–Fri 8am–6pm EAT',
+    heroTagline: 'One platform for apps, services, courses, and client connection.\nBuilt with precision. Delivered for the future.',
+    cta1: 'Explore Services',
+    cta2: 'View Web Apps',
+    adminPass: 'admin123'
+  },
+  stats: [
+    { num: '12+', lbl: 'Web Apps' },
+    { num: '50+', lbl: 'Clients Served' },
+    { num: '8+',  lbl: 'Courses Live' },
+    { num: '99.9%', lbl: 'Uptime' }
+  ],
+  pages: [
+    {
+      id: 'home', slug: 'home', title: 'Home', subtitle: 'Digital Ecosystem Platform',
+      icon: '🏠', showNav: true, showFooter: false, layout: 'home', system: true,
+      content: '',
+      cards: [
+        { icon: '⚡', title: 'Web Development', body: 'Custom websites and web applications engineered for performance, security, and outstanding user experience.' },
+        { icon: '📡', title: 'Telecoms Consulting', body: 'Expert network design, installation, and advisory for enterprise, government, and field operations.' },
+        { icon: '🎓', title: 'Courses & eBooks', body: 'Structured, hands-on learning for ICT, networking, finance, and digital entrepreneurship.' },
+        { icon: '🛡️', title: 'IT Support', body: 'Remote and on-site IT support, infrastructure management, and cybersecurity services.' }
+      ]
+    },
+    {
+      id: 'about', slug: 'about', title: 'About Us', subtitle: 'Who we are and what we stand for',
+      icon: 'ℹ️', showNav: true, showFooter: true, layout: 'content', system: true,
+      content: `# About e-smart\n\ne-smart is a digital ecosystem built to empower individuals and organisations with cutting-edge tools, knowledge, and connectivity.\n\n## Our Mission\n\nTo make **professional-grade digital services** accessible to individuals, businesses, and organisations across Kenya and beyond.\n\n## What We Do\n\nWe bring together expertise in **telecommunications engineering, software development, and digital education** — offering a one-stop ecosystem where clients can access tools, services, and knowledge designed to drive real results.\n\n## Our Values\n\n- **Technical Excellence** — We hold ourselves to the highest standards\n- **Client Partnership** — We invest in your long-term success\n- **Knowledge Sharing** — We believe in empowering others\n- **Integrity & Trust** — Transparent pricing, timelines, and communication\n\n## The Team\n\nFounded by E.K. — a Telecommunications Technician with the Ministry of Defence Kenya, BSc Computer Science graduate, and Diploma holder in Electrical & Electronics Engineering.\n\n> e-smart was built at the intersection of technical depth and real-world impact.`
+    },
+    {
+      id: 'services', slug: 'services', title: 'Services', subtitle: 'Professional services designed to solve real problems',
+      icon: '🛠️', showNav: true, showFooter: true, layout: 'services', system: true,
+      content: `# Our Services\n\nProfessional services built for web, telecoms, training, and digital transformation.\n\n## Web Development\n**From KES 15,000** — Custom websites and web applications built for performance, security, and compelling user experience.\n- Custom UI/UX design\n- Responsive & mobile-first\n- SEO & performance optimization\n- CMS integration & training\n\n## Telecoms Consulting\n**From KES 8,000** — Expert advisory and implementation for network design, installation, and management.\n- Network architecture design\n- Equipment installation & configuration\n- 4G/5G infrastructure advisory\n- Fault diagnosis & resolution\n\n## IT Training\n**From KES 5,000** — Practical, hands-on training for individuals and corporate teams.\n- Customised to your team's level\n- On-site or virtual delivery\n- Post-training resources included\n\n## Digital Marketing\n**From KES 10,000/mo** — Build your brand online with targeted campaigns and content strategies.\n- Social media management\n- Content creation & copywriting\n- Monthly performance reports\n\n## Technical Support\n**From KES 2,500/session** — Reliable remote and on-site IT support.\n- Remote support (same-day)\n- On-site visits (Nakuru & surrounds)\n- Monthly retainer plans available`
+    },
+    {
+      id: 'portfolio', slug: 'portfolio', title: 'Portfolio', subtitle: 'Our work, delivered with excellence',
+      icon: '🎨', showNav: true, showFooter: true, layout: 'portfolio', system: false,
+      content: `# Our Portfolio\n\nA curated showcase of projects delivered with technical depth and design excellence.\n\n## Insightful-8 Member Portal\n**Finance · Web Platform · 2024**\nFull-featured financial management system for a member-based savings company — KYC workflows, loan tracking, contribution management, and automated reporting.\nTags: HTML/CSS, JavaScript, Finance\n\n## Defence Network Dashboard\n**Telecoms · Dashboard · 2024**\nSecure real-time monitoring interface for telecoms equipment diagnostics and network health reporting across distributed field sites.\nTags: React, Telecoms, Dashboard\n\n## e-Learning Management System\n**Education · Web Platform · 2025**\nCustom LMS with video lessons, progress tracking, assessments, automated certificate generation, and student management.\nTags: LMS, e-Learning, UX\n\n## Corporate Website Redesign\n**Branding · Website · 2025**\nComplete brand refresh and modern website for a Nakuru logistics company — responsive design, SEO optimisation, CMS integration.\nTags: Web Design, SEO, CMS`
+    },
+    {
+      id: 'courses', slug: 'courses', title: 'Courses', subtitle: 'Expert-led learning for ICT and digital skills',
+      icon: '📚', showNav: true, showFooter: true, layout: 'content', system: false,
+      content: `# Courses & eBooks\n\nPractical, expert-led learning for ICT, telecoms, web development, and digital business.\n\n## Courses\n\n### Telecoms Fundamentals\n**KES 3,500 · 6 modules · Self-paced**\nMaster the core concepts of telecommunications — from signal theory to modern network architectures. Certificate included.\n\n### Web Development Bootcamp\n**KES 8,000 · 12 modules · 8 weeks**\nBuild real websites from scratch — HTML, CSS, JavaScript, and responsive design. Certificate included.\n\n### Cybersecurity Essentials\n**KES 4,500 · 5 modules · Self-paced**\nUnderstand threats, vulnerabilities, and how to protect systems, networks, and data effectively.\n\n### 4G/5G Network Engineering\n**KES 12,000 · 10 modules · 10 weeks**\nAdvanced course on LTE and 5G architecture, deployment, optimization, and troubleshooting.\n\n### Data Analytics Fundamentals\n**KES 6,000 · 8 modules · 6 weeks**\nLearn to collect, clean, analyse, and visualise data using modern tools and techniques.\n\n## eBooks\n\n- **Smart Savings & Investment Guide** — KES 500 · 84 pages\n- **4G/5G Network Design Handbook** — KES 800 · 120 pages\n- **Build Your First Website** — KES 400 · 60 pages\n- **The Digital Entrepreneur** — KES 700 · 95 pages\n- **Cybersecurity for Non-Tech Managers** — KES 600 · 72 pages\n\n> To enrol or purchase, contact us via the contact page or book a session.`
+    },
+    {
+      id: 'blog', slug: 'blog', title: 'Blog', subtitle: 'Tech insights, tutorials, and industry news',
+      icon: '✍️', showNav: true, showFooter: true, layout: 'blog', system: false,
+      posts: [
+        { title: '5G Rollout in East Africa: What to Expect', category: 'Telecoms', date: 'Apr 2025', readTime: '8 min', excerpt: 'A deep dive into the 5G rollout across East Africa — spectrum allocation, infrastructure requirements, and what it means for Kenyan businesses.', content: `# 5G Rollout in East Africa\n\nA deep technical dive into the 5G rollout across East Africa — spectrum allocation strategies, infrastructure requirements, and actionable insights for Kenyan businesses.\n\n## Background\n\nEast Africa has seen remarkable growth in mobile connectivity over the past decade. With the rollout of 5G networks now underway, businesses and individuals need to understand what this means for them.\n\n## Spectrum Allocation\n\nKenya's Communications Authority has allocated spectrum in the 700MHz, 800MHz, and 3.5GHz bands for 5G deployment.\n\n## What This Means for Business\n\n- **Faster internet speeds** — up to 10Gbps in ideal conditions\n- **Lower latency** — critical for real-time applications\n- **IoT expansion** — connecting millions more devices\n\n> The question isn't whether 5G will transform business — it's whether your business is ready.` },
+        { title: 'Member-Based Savings: Modernising Chamas with Digital Tools', category: 'Finance', date: 'Mar 2025', readTime: '5 min', excerpt: 'How Kenyan savings groups are using technology to manage contributions, loans, and governance transparently and efficiently.', content: `# Modernising Chamas with Digital Tools\n\nKenya's chama and SACCO culture is one of the most powerful grassroots financial systems in Africa. But many still rely on paper records and manual processes.\n\n## The Problem\n\n- Transparency issues with manual bookkeeping\n- Difficulty tracking contributions and loans\n- No audit trail for governance\n\n## The Solution\n\nDigital member portals solve these problems by providing real-time dashboards, automated calculations, and full audit trails.\n\n## Key Features of a Good Member Portal\n\n- **Member KYC & onboarding**\n- **Contribution tracking** with automated notifications\n- **Loan application workflows** with approval chains\n- **M-Pesa integration** for seamless payments\n- **Reports** exportable to PDF or Excel` },
+        { title: 'Why Every Business Needs a Digital Ecosystem in 2025', category: 'Technology', date: 'Mar 2025', readTime: '4 min', excerpt: 'From client portals to booking systems — the case for integrating all your digital tools under one roof for maximum efficiency.', content: `# The Digital Ecosystem Advantage\n\nIn 2025, a website is no longer enough. Successful businesses are building **digital ecosystems** — integrated platforms where every tool, channel, and touchpoint works together.\n\n## What Is a Digital Ecosystem?\n\nA digital ecosystem is a collection of interconnected digital tools and platforms that work together to serve your business and customers:\n\n- Your website and web apps\n- Client portal and booking system\n- Payment processing\n- Communication tools\n- Analytics and reporting\n\n## Why It Matters\n\n**Efficiency** — One login, one system, one source of truth.\n\n**Client Experience** — Seamless interactions that build trust.\n\n**Data** — Centralised data enables better decisions.\n\n> e-smart was built specifically to give Kenyan businesses this kind of integrated digital ecosystem.` }
+      ]
+    },
+    {
+      id: 'bookings', slug: 'bookings', title: 'Bookings', subtitle: 'Schedule a session with us',
+      icon: '📅', showNav: true, showFooter: true, layout: 'bookings', system: true,
+      content: ''
+    },
+    {
+      id: 'contact', slug: 'contact', title: 'Contact', subtitle: 'Get in touch with our team',
+      icon: '📩', showNav: true, showFooter: true, layout: 'contact', system: true,
+      content: ''
+    },
+    {
+      id: 'subscriptions', slug: 'subscriptions', title: 'Plans', subtitle: 'Choose the subscription that fits your needs',
+      icon: '💳', showNav: false, showFooter: true, layout: 'subscriptions', system: false,
+      content: ''
+    },
+    {
+      id: 'portal', slug: 'portal', title: 'Client Portal', subtitle: 'Secure access for registered clients',
+      icon: '🔐', showNav: false, showFooter: false, layout: 'portal', system: true,
+      content: ''
+    }
+  ],
+  media: [
+    { id: 'm1', name: 'Globe', type: 'emoji', value: '🌐' },
+    { id: 'm2', name: 'Lightning', type: 'emoji', value: '⚡' },
+    { id: 'm3', name: 'Network', type: 'emoji', value: '📡' },
+    { id: 'm4', name: 'Shield', type: 'emoji', value: '🛡️' },
+    { id: 'm5', name: 'Chart', type: 'emoji', value: '📊' },
+    { id: 'm6', name: 'Laptop', type: 'emoji', value: '💻' }
+  ]
+};
+
+// ─────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────
+let DB = {};
+let currentPage = 'home';
+let adminMode = false;
+let editingPageId = null;
+let portalLoggedIn = false;
+let portalUser = { name: 'Client', email: '' };
+let portalActiveTab = 'overview';
+let bookingSelectedSlot = 'Monday, Apr 21 · 9:00 – 10:00 AM';
+let previewVisible = false;
+
+// ─────────────────────────────────────────────────────────
+// STORAGE
+// ─────────────────────────────────────────────────────────
+function loadDB() {
+  try {
+    const saved = localStorage.getItem('esmart_db');
+    if (saved) { DB = JSON.parse(saved); }
+    else { DB = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveDB(); }
+  } catch(e) { DB = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveDB(); }
+}
+function saveDB() {
+  try { localStorage.setItem('esmart_db', JSON.stringify(DB)); } catch(e) {}
+}
+
+// ─────────────────────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────────────────────
+function toast(msg, type='info') {
+  const t = document.getElementById('toast');
+  const el = document.createElement('div');
+  el.className = `toast-msg toast-${type}`;
+  const icons = { success:'✓', error:'✕', info:'ℹ' };
+  el.innerHTML = `<span>${icons[type]||'ℹ'}</span><span>${msg}</span>`;
+  t.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ─────────────────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────────────────
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.add('hidden');
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// ─────────────────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────────────────
+function buildNav() {
+  const pages = DB.pages.filter(p => p.showNav);
+  const ul = document.getElementById('navLinks');
+  const mob = document.getElementById('mobileMenu');
+  ul.innerHTML = '';
+  mob.innerHTML = '';
+  pages.forEach(p => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a onclick="navigateTo('${p.id}')" data-page="${p.id}">${p.title}</a>`;
+    ul.appendChild(li);
+    mob.innerHTML += `<a onclick="navigateTo('${p.id}');closeMobileMenu()">${p.icon} ${p.title}</a>`;
+  });
+  mob.innerHTML += `<a onclick="navigateTo('portal');closeMobileMenu()">🔐 Client Portal</a>`;
+  highlightNav();
+}
+function highlightNav() {
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === currentPage);
+  });
+}
+function buildFooter() {
+  const s = DB.settings;
+  document.getElementById('footerDesc').textContent = s.footerDesc || DEFAULT_DATA.settings.footerDesc;
+  document.getElementById('footerLocation').textContent = s.location || 'Nakuru, Kenya';
+  document.getElementById('footerCopy').textContent = `© ${new Date().getFullYear()} ${s.siteName||'e-smart'}. All rights reserved. | ${s.location||'Nakuru, Kenya'} | ${s.email||'hello@e-smart.co.ke'}`;
+  const platPages = DB.pages.filter(p => p.showFooter && ['services','courses','portfolio','subscriptions','apps'].includes(p.id));
+  const compPages = DB.pages.filter(p => p.showFooter && ['about','blog','bookings','contact'].includes(p.id));
+  const custom = DB.pages.filter(p => p.showFooter && !p.system && !platPages.includes(p) && !compPages.includes(p));
+  const renderLinks = (arr, elId) => {
+    const el = document.getElementById(elId);
+    if(el) el.innerHTML = arr.map(p=>`<li><a onclick="navigateTo('${p.id}')">${p.title}</a></li>`).join('');
+  };
+  renderLinks([...platPages,...custom.slice(0,3)], 'footerPlatformLinks');
+  renderLinks(compPages, 'footerCompanyLinks');
+  document.title = DB.settings.siteName || 'e-smart';
+}
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ─────────────────────────────────────────────────────────
+// MARKDOWN → HTML
+// ─────────────────────────────────────────────────────────
+function mdToHtml(text) {
+  if(!text) return '';
+  let h = text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^### (.+)$/gm,'<h3>$1</h3>')
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .replace(/^# (.+)$/gm,'<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/^---$/gm,'<hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0">')
+    .replace(/^> (.+)$/gm,'<blockquote>$1</blockquote>')
+    .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" target="_blank">$1</a>');
+  // Lists
+  h = h.replace(/^[-*] (.+)$/gm, '<li>$1</li>');
+  h = h.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+  // Paragraphs
+  h = h.split('\n\n').map(block => {
+    block = block.trim();
+    if(!block) return '';
+    if(/^<(h[1-3]|ul|ol|blockquote|hr)/.test(block)) return block;
+    return `<p>${block.replace(/\n/g,'<br>')}</p>`;
+  }).join('');
+  return h;
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGE RENDERER
+// ─────────────────────────────────────────────────────────
+function navigateTo(id) {
+  closeMobileMenu();
+  if(adminMode) exitAdmin();
+  currentPage = id;
+  highlightNav();
+  window.scrollTo(0,0);
+  renderPage(id);
+  // Hide/show footer for portal
+  document.getElementById('siteFooter').style.display = (id==='portal') ? 'none' : '';
+}
+
+function renderPage(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if(!page) { renderPage('home'); return; }
+  const sv = document.getElementById('siteView');
+  sv.innerHTML = '';
+
+  if(page.layout === 'home') { renderHome(sv); return; }
+  if(page.layout === 'portal') { renderPortal(sv); return; }
+  if(page.layout === 'contact') { renderContact(sv, page); return; }
+  if(page.layout === 'bookings') { renderBookings(sv, page); return; }
+  if(page.layout === 'subscriptions') { renderSubscriptions(sv, page); return; }
+  if(page.layout === 'blog') { renderBlog(sv, page); return; }
+  if(page.layout === 'services') { renderServicesPage(sv, page); return; }
+  if(page.layout === 'portfolio') { renderPortfolioPage(sv, page); return; }
+  renderContentPage(sv, page);
+}
+
+// ─ HOME ─
+function renderHome(sv) {
+  const s = DB.settings;
+  const stats = DB.stats || DEFAULT_DATA.stats;
+  const homePage = DB.pages.find(p=>p.id==='home');
+  const cards = homePage.cards || DEFAULT_DATA.pages.find(p=>p.id==='home').cards;
+  const statsHtml = stats.map((st,i) =>
+    `<div class="stat-item"${i>0?' style="border-left:1px solid var(--border);"':''}>
+      <span class="stat-num">${st.num}</span>
+      <span class="stat-lbl">${st.lbl}</span>
+    </div>`).join('');
+  const cardsHtml = cards.map(c =>
+    `<div class="e-card">
+      <div class="e-card-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.body}</p>
+      <div class="e-card-link" onclick="navigateTo('services')">Learn More →</div>
+    </div>`).join('');
+  const tagline = (s.heroTagline||DEFAULT_DATA.settings.heroTagline).replace(/\n/g,'<br>');
+  sv.innerHTML = `
+    <div class="hero">
+      <div class="grid-bg"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content fade-up">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Digital Ecosystem Platform — Kenya</div>
+        <h1>${s.siteName||'e-smart'}</h1>
+        <p class="hero-tagline">${tagline}</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="navigateTo('services')">${s.cta1||'Explore Services'}</button>
+          <button class="btn btn-outline" onclick="navigateTo('apps')">${s.cta2||'View Web Apps'}</button>
+        </div>
+      </div>
+    </div>
+    <div class="stats-bar"><div class="stats-inner">${statsHtml}</div></div>
+    <div class="section-wrap">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-tag">// What We Do</span>
+          <h2 class="section-title">Full-Spectrum Digital Services</h2>
+          <p class="section-desc">From custom web apps to telecoms consulting — everything you need to thrive digitally.</p>
+        </div>
+        <div class="cards-grid">${cardsHtml}</div>
+      </div>
+    </div>
+    <div class="section-wrap section-alt">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-tag">// Take Action</span>
+        </div>
+        <div class="cta-band">
+          <h2>Let's Build Something Exceptional</h2>
+          <p>Whether you need a web app, consultation, training, or ongoing support — ${s.siteName||'e-smart'} has you covered.</p>
+          <div class="cta-btns">
+            <button class="btn btn-primary" onclick="navigateTo('contact')">Start a Project</button>
+            <button class="btn btn-outline" onclick="navigateTo('bookings')">Book a Session</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─ GENERIC CONTENT ─
+function renderContentPage(sv, page) {
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// ${page.icon} ${page.category||page.title}</span>
+        <h1>${page.title}</h1>
+        ${page.subtitle ? `<p>${page.subtitle}</p>` : ''}
+      </div>
+    </div>
+    <div class="content-body">${mdToHtml(page.content||'')}</div>`;
+}
+
+// ─ SERVICES ─
+function renderServicesPage(sv, page) {
+  const content = page.content || '';
+  const sections = content.split(/^## /m).filter(Boolean);
+  let cardsHtml = '';
+  let i = 0;
+  sections.forEach(sec => {
+    if(sec.startsWith('#')) return;
+    i++;
+    const lines = sec.split('\n');
+    const title = lines[0].trim();
+    const priceMatch = lines.find(l=>l.startsWith('**From'));
+    const price = priceMatch ? priceMatch.replace(/\*\*/g,'') : '';
+    const features = lines.filter(l=>l.startsWith('- ')).map(l=>`<li>${l.slice(2)}</li>`).join('');
+    const desc = lines.filter(l=>l&&!l.startsWith('#')&&!l.startsWith('**From')&&!l.startsWith('- ')&&!l.startsWith('*')).join(' ').slice(0,160);
+    cardsHtml += `
+      <div class="service-card">
+        <div class="service-num">0${i}</div>
+        <h3>${title}</h3>
+        ${price ? `<div class="service-price">${price}</div>` : ''}
+        <p>${desc}</p>
+        ${features ? `<ul class="service-features">${features}</ul>` : ''}
+        <button class="btn btn-primary btn-sm" onclick="navigateTo('contact')">Request a Quote</button>
+      </div>`;
+  });
+  if(!cardsHtml) { renderContentPage(sv, page); return; }
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// ${page.icon} Services</span>
+        <h1>${page.title}</h1>
+        ${page.subtitle ? `<p>${page.subtitle}</p>` : ''}
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner"><div class="services-grid">${cardsHtml}</div></div></div>`;
+}
+
+// ─ PORTFOLIO ─
+function renderPortfolioPage(sv, page) {
+  const content = page.content||'';
+  const sections = content.split(/^## /m).filter(s=>s&&!s.startsWith('#'));
+  const thumbBgs = ['linear-gradient(135deg,rgba(0,212,255,.12),rgba(123,47,255,.12))','linear-gradient(135deg,rgba(123,47,255,.12),rgba(0,255,157,.08))','linear-gradient(135deg,rgba(0,255,157,.08),rgba(0,212,255,.12))','linear-gradient(135deg,rgba(255,184,0,.08),rgba(123,47,255,.1))'];
+  const thumbIcons = ['🏦','📡','📚','📊','🌐','🛡️'];
+  let cardsHtml = sections.map((sec,idx)=>{
+    const lines = sec.split('\n');
+    const title = lines[0].trim();
+    const metaLine = lines.find(l=>l.startsWith('**'));
+    const meta = metaLine ? metaLine.replace(/\*\*/g,'') : '';
+    const tagsLine = lines.find(l=>l.startsWith('Tags:'));
+    const tags = tagsLine ? tagsLine.replace('Tags:','').split(',').map(t=>`<span class="tag tag-cyan" style="font-size:.58rem">${t.trim()}</span>`).join('') : '';
+    const desc = lines.filter(l=>l&&!l.startsWith('**')&&!l.startsWith('Tags:')&&l!==title).join(' ').slice(0,180);
+    return `
+      <div class="portfolio-card">
+        <div class="pf-thumb" style="background:${thumbBgs[idx%thumbBgs.length]}">${thumbIcons[idx%thumbIcons.length]}</div>
+        <div class="pf-body">
+          <h3>${title}</h3>
+          <p>${desc}</p>
+          <div class="pf-tags">${tags}</div>
+          <div class="pf-meta"><span>${meta}</span></div>
+        </div>
+      </div>`;
+  }).join('');
+  if(!cardsHtml) { renderContentPage(sv, page); return; }
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// ${page.icon} Portfolio</span>
+        <h1>${page.title}</h1>
+        ${page.subtitle?`<p>${page.subtitle}</p>`:''}
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner"><div class="portfolio-grid">${cardsHtml}</div>
+    <div style="text-align:center;margin-top:2.5rem"><button class="btn btn-primary" onclick="navigateTo('contact')">Start Your Project</button></div>
+    </div></div>`;
+}
+
+// ─ BLOG ─
+function renderBlog(sv, page) {
+  const posts = page.posts || [];
+  if(!posts.length) { renderContentPage(sv, page); return; }
+  const cardsHtml = posts.map((post,i)=>`
+    <div class="blog-card" onclick="renderBlogPost(${i})">
+      <div class="blog-card-top"></div>
+      <div class="blog-card-body">
+        <span class="blog-card-cat">${post.category||'Article'}</span>
+        <h3>${post.title}</h3>
+        <p>${post.excerpt||''}</p>
+        <div class="blog-card-meta">
+          <span>${post.date||''} · ${post.readTime||''}</span>
+          <span class="blog-card-meta read-more" style="color:var(--accent)">Read →</span>
+        </div>
+      </div>
+    </div>`).join('');
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// ${page.icon} Blog</span>
+        <h1>${page.title}</h1>
+        ${page.subtitle?`<p>${page.subtitle}</p>`:''}
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner"><div class="blog-grid">${cardsHtml}</div></div></div>`;
+}
+function renderBlogPost(idx) {
+  const page = DB.pages.find(p=>p.id==='blog');
+  const post = page.posts[idx];
+  if(!post) return;
+  const sv = document.getElementById('siteView');
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// ${post.category||'Blog'} · ${post.date}</span>
+        <h1 style="font-size:clamp(1.5rem,4vw,2.5rem)">${post.title}</h1>
+        <p>${post.readTime||''} read</p>
+      </div>
+    </div>
+    <div class="content-body" style="max-width:800px">
+      <button class="btn btn-ghost btn-sm" onclick="navigateTo('blog')" style="margin-bottom:1.5rem">← Back to Blog</button>
+      ${mdToHtml(post.content||post.excerpt||'')}
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+// ─ CONTACT ─
+function renderContact(sv, page) {
+  const s = DB.settings;
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// Let's Talk</span>
+        <h1>${page.title}</h1>
+        <p>${page.subtitle||''}</p>
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner">
+      <div class="contact-layout">
+        <div class="contact-info-list">
+          <div class="ci-card"><h4>📍 Location</h4><p>${s.location||'Nakuru, Kenya'}</p></div>
+          <div class="ci-card"><h4>✉️ Email</h4><a href="mailto:${s.email||'hello@e-smart.co.ke'}">${s.email||'hello@e-smart.co.ke'}</a></div>
+          <div class="ci-card"><h4>📱 Phone & WhatsApp</h4><a href="tel:${s.phone||''}">${s.phone||'+254 700 000 000'}</a></div>
+          <div class="ci-card"><h4>🕐 Hours</h4><p>${s.hours||'Mon–Fri 8am–6pm EAT'}</p></div>
+          <div class="ci-card"><h4>⚡ Status</h4><p style="color:var(--accent3)">● Currently Available</p></div>
+        </div>
+        <div class="contact-form-card">
+          <h2>// Send a Message</h2>
+          <div id="contactFormInner">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" id="cfFirst" placeholder="Jane"/></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Email</label><input type="email" placeholder="${s.email||'your@email.com'}"/></div>
+              <div class="form-group"><label>Phone</label><input type="tel" placeholder="+254 ..."/></div>
+            </div>
+            <div class="form-group"><label>Subject</label>
+              <select>
+                <option>— Select a topic —</option>
+                <option>Web Development Project</option>
+                <option>Telecoms Consulting</option>
+                <option>IT Training</option>
+                <option>Technical Support</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project or question..."></textarea></div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="submitContact()">Send Message →</button>
+              <button class="btn btn-ghost" onclick="navigateTo('bookings')">Or Book a Call</button>
+            </div>
+          </div>
+          <div class="success-banner" id="contactSuccess">
+            <h3>✓ Message Sent!</h3>
+            <p>Thank you for reaching out. We'll get back to you within 4 business hours.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>`;
+}
+function submitContact() {
+  document.getElementById('contactFormInner').style.opacity='.3';
+  setTimeout(()=>{
+    document.getElementById('contactFormInner').style.display='none';
+    document.getElementById('contactSuccess').style.display='block';
+  },600);
+}
+
+// ─ BOOKINGS ─
+function renderBookings(sv, page) {
+  const slots = [
+    { day:'Monday, April 21', time:'9:00 AM – 10:00 AM EAT', booked:false },
+    { day:'Monday, April 21', time:'2:00 PM – 3:00 PM EAT', booked:false },
+    { day:'Tuesday, April 22', time:'10:00 AM – 11:00 AM EAT', booked:false },
+    { day:'Wednesday, April 23', time:'9:00 AM – 10:00 AM EAT', booked:true },
+    { day:'Thursday, April 24', time:'3:00 PM – 4:00 PM EAT', booked:false },
+    { day:'Friday, April 25', time:'9:00 AM – 10:00 AM EAT', booked:false },
+    { day:'Friday, April 25', time:'2:00 PM – 3:00 PM EAT', booked:false },
+  ];
+  const slotsHtml = slots.map((sl,i) =>
+    sl.booked
+      ? `<div class="slot slot-booked"><div class="slot-info"><h4>${sl.day}</h4><p>${sl.time}</p></div><span class="slot-badge slot-booked-badge">Booked</span></div>`
+      : `<div class="slot${i===0?' slot-selected':''}" onclick="selectSlot(this,'${sl.day} · ${sl.time}')"><div class="slot-info"><h4>${sl.day}</h4><p>${sl.time}</p></div><span class="slot-badge slot-open">Available</span></div>`
+  ).join('');
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// Schedule</span>
+        <h1>${page.title}</h1>
+        <p>${page.subtitle||''}</p>
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner">
+      <div class="bookings-layout">
+        <div id="bookingFormWrap">
+          <div class="contact-form-card">
+            <h2>// New Booking</h2>
+            <div class="form-group"><label>Full Name</label><input type="text" id="bkName" placeholder="Your full name"/></div>
+            <div class="form-row">
+              <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+              <div class="form-group"><label>Phone</label><input type="tel" placeholder="+254 ..."/></div>
+            </div>
+            <div class="form-group"><label>Service Type</label>
+              <select>
+                <option>Web Development Consultation</option>
+                <option>Telecoms Advisory</option>
+                <option>IT Training Session</option>
+                <option>Technical Support</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Session Format</label>
+              <select>
+                <option>Video Call (Google Meet)</option>
+                <option>Video Call (Zoom)</option>
+                <option>Phone Call</option>
+                <option>On-site (Nakuru)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Notes / Agenda</label><textarea placeholder="What would you like to discuss?"></textarea></div>
+            <div id="bkSummary" style="background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.15);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;font-size:.8rem">
+              <strong style="color:var(--accent);font-size:.65rem;letter-spacing:2px;text-transform:uppercase">Selected Slot:</strong>
+              <div id="bkSlotDisplay" style="margin-top:.3rem;color:var(--text2)">${bookingSelectedSlot}</div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;padding:12px" onclick="confirmBooking()">Confirm Booking</button>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem">Available Slots</p>
+          ${slotsHtml}
+          <div style="margin-top:1rem;background:rgba(0,212,255,.03);border:1px solid rgba(0,212,255,.1);border-radius:var(--radius);padding:1rem">
+            <p style="font-size:.78rem;color:var(--text2);line-height:1.65">💡 Can't find a suitable time? <a style="color:var(--accent);cursor:pointer" onclick="navigateTo('contact')">Contact us</a> for a custom slot.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>`;
+}
+function selectSlot(el, dateStr) {
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('slot-selected'));
+  el.classList.add('slot-selected');
+  bookingSelectedSlot = dateStr;
+  const disp = document.getElementById('bkSlotDisplay');
+  if(disp) disp.textContent = dateStr;
+}
+function confirmBooking() {
+  const name = (document.getElementById('bkName')||{}).value||'Client';
+  if(!name.trim()){toast('Please enter your name','error');return;}
+  document.getElementById('bookingFormWrap').innerHTML = `
+    <div style="text-align:center;padding:3rem 1rem">
+      <div style="font-size:3rem;margin-bottom:1.25rem">✅</div>
+      <h2 style="font-family:'Orbitron',monospace;font-size:.95rem;color:var(--accent3);letter-spacing:2px;margin-bottom:.75rem">BOOKING CONFIRMED</h2>
+      <p style="color:var(--text2);line-height:1.8;margin-bottom:1.25rem">Thank you, <strong style="color:var(--text)">${name}</strong>!<br>A confirmation email has been sent.<br>We'll reach out within 2 hours.</p>
+      <p style="font-family:'Orbitron',monospace;font-size:.82rem;color:var(--accent)">${bookingSelectedSlot}</p>
+      <button class="btn btn-ghost btn-sm" style="margin-top:1.25rem" onclick="navigateTo('bookings')">Book Another Session</button>
+    </div>`;
+}
+
+// ─ SUBSCRIPTIONS ─
+function renderSubscriptions(sv, page) {
+  sv.innerHTML = `
+    <div class="content-page-hero">
+      <div class="grid-bg" style="opacity:.2"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-tag">// Plans & Pricing</span>
+        <h1>${page.title}</h1>
+        <p>${page.subtitle||'Choose the plan that fits your needs. Upgrade or cancel anytime.'}</p>
+      </div>
+    </div>
+    <div class="section-wrap"><div class="section-inner">
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">KES <span>500</span></div>
+          <div class="plan-period">per month, billed monthly</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span> Access to 2 web apps</li>
+            <li><span class="chk">✓</span> 1 eBook download/month</li>
+            <li><span class="chk">✓</span> Email support</li>
+            <li><span class="chk">✓</span> Community access</li>
+            <li><span class="nope">✕</span> <span style="opacity:.45">Course access</span></li>
+            <li><span class="nope">✕</span> <span style="opacity:.45">Priority support</span></li>
+          </ul>
+          <button class="plan-btn plan-btn-outline" onclick="navigateTo('portal')">Get Starter</button>
+        </div>
+        <div class="plan-card plan-featured">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Professional</div>
+          <div class="plan-price">KES <span>1,500</span></div>
+          <div class="plan-period">per month, billed monthly</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span> All web apps unlocked</li>
+            <li><span class="chk">✓</span> 3 eBook downloads/month</li>
+            <li><span class="chk">✓</span> 1 course access included</li>
+            <li><span class="chk">✓</span> Priority email support</li>
+            <li><span class="chk">✓</span> Monthly consultation (30 min)</li>
+            <li><span class="chk">✓</span> Client portal access</li>
+          </ul>
+          <button class="plan-btn plan-btn-filled" onclick="navigateTo('portal')">Get Professional</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">KES <span>5,000</span></div>
+          <div class="plan-period">per month, billed monthly</div>
+          <ul class="plan-features">
+            <li><span class="chk">✓</span> Everything in Professional</li>
+            <li><span class="chk">✓</span> Unlimited eBook downloads</li>
+            <li><span class="chk">✓</span> All courses included</li>
+            <li><span class="chk">✓</span> Dedicated account manager</li>
+            <li><span class="chk">✓</span> Custom integrations</li>
+            <li><span class="chk">✓</span> SLA-backed support</li>
+          </ul>
+          <button class="plan-btn plan-btn-outline" onclick="navigateTo('contact')">Contact for Enterprise</button>
+        </div>
+      </div>
+    </div></div>`;
+}
+
+// ─ CLIENT PORTAL ─
+let portalTab = 'login';
+function switchPortalTab(t){ portalTab=t; renderPortal(document.getElementById('siteView')); }
+function renderPortal(sv) {
+  if(portalLoggedIn) { renderDashboard(sv); return; }
+  sv.innerHTML = `
+    <div class="portal-wrap">
+      <div class="grid-bg" style="opacity:.15"></div>
+      <div style="position:relative;z-index:1;width:100%">
+        <div class="auth-card" style="max-width:${portalTab==='register'?'500px':'430px'};margin:0 auto">
+          <div class="auth-logo">e-smart</div>
+          <div class="auth-sub">Client Portal — Secure Access</div>
+          <div class="auth-tabs">
+            <button class="auth-tab ${portalTab==='login'?'active':''}" onclick="switchPortalTab('login')">Sign In</button>
+            <button class="auth-tab ${portalTab==='register'?'active':''}" onclick="switchPortalTab('register')">Register</button>
+          </div>
+          ${portalTab==='login' ? `
+            <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="your@email.com"/></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"/></div>
+            <p style="text-align:right;font-size:.72rem;color:var(--accent2);margin-bottom:1rem;cursor:pointer" onclick="toast('Password reset link sent!','info')">Forgot password?</p>
+            <button class="auth-btn" onclick="doPortalLogin()">Sign In to Portal</button>
+            <div class="auth-switch">No account? <a onclick="switchPortalTab('register')">Register here</a></div>
+          ` : `
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" id="regFirst" placeholder="Jane"/></div>
+              <div class="form-group"><label>Last Name</label><input type="text" id="regLast" placeholder="Doe"/></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"/></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="+254 700 000 000"/></div>
+            <div class="form-row">
+              <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 chars"/></div>
+              <div class="form-group"><label>Confirm</label><input type="password" placeholder="Repeat"/></div>
+            </div>
+            <button class="auth-btn" onclick="doRegister()">Create Account</button>
+            <div class="auth-switch">Have an account? <a onclick="switchPortalTab('login')">Sign in</a></div>
+          `}
+        </div>
+        <p style="text-align:center;font-size:.7rem;color:var(--text3);margin-top:1.25rem">Demo: any email + password to sign in</p>
+      </div>
+    </div>`;
+}
+function doPortalLogin() {
+  const email = (document.getElementById('loginEmail')||{}).value || 'client@example.com';
+  const name = email.split('@')[0].replace(/[._]/g,' ');
+  portalUser = { name: name.charAt(0).toUpperCase()+name.slice(1), email };
+  portalLoggedIn = true;
+  renderDashboard(document.getElementById('siteView'));
+  document.getElementById('siteFooter').style.display = 'none';
+}
+function doRegister() {
+  toast('Account created! Check your email to verify.','success');
+  switchPortalTab('login');
+}
+function renderDashboard(sv) {
+  const initials = portalUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  sv.innerHTML = `
+    <div class="dash-header-bar">
+      <div class="dash-user">
+        <div class="dash-avatar">${initials}</div>
+        <div><div class="dash-name">Welcome back, ${portalUser.name}</div><div class="dash-role">● Active Client</div></div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        <div class="dash-nav-pills">
+          <button class="dpill active" onclick="dashTab('overview',this)">Overview</button>
+          <button class="dpill" onclick="dashTab('projects',this)">Projects</button>
+          <button class="dpill" onclick="dashTab('invoices',this)">Invoices</button>
+          <button class="dpill" onclick="dashTab('messages',this)">Messages</button>
+        </div>
+        <button class="logout-btn" onclick="portalLogout()">Sign Out</button>
+      </div>
+    </div>
+    <div class="dash-content">
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl">Active Projects</div><div class="metric-val">3</div><div class="metric-sub">1 awaiting review</div></div>
+        <div class="metric"><div class="metric-lbl">Total Invoiced</div><div class="metric-val" style="font-size:1.3rem">KES 85K</div><div class="metric-sub">KES 15K pending</div></div>
+        <div class="metric"><div class="metric-lbl">Support Tickets</div><div class="metric-val">1</div><div class="metric-sub">Open — 24h response</div></div>
+        <div class="metric"><div class="metric-lbl">Subscription</div><div class="metric-val" style="font-size:1.2rem">Pro</div><div class="metric-sub">Renews May 2025</div></div>
+      </div>
+      <div class="dash-2col">
+        <div class="dash-panel">
+          <h3>// Active Projects</h3>
+          <div class="proj-row"><div><div class="proj-name">e-smart Website</div><div class="proj-type">Web Development</div></div><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><div class="prog-bar"><div class="prog-fill" style="width:75%"></div></div><span class="prog-pct">75%</span><span class="tag tag-cyan" style="font-size:.58rem">In Progress</span></div></div>
+          <div class="proj-row"><div><div class="proj-name">Network Audit</div><div class="proj-type">Telecoms Consulting</div></div><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div><span class="prog-pct">100%</span><span class="tag tag-green" style="font-size:.58rem">Complete</span></div></div>
+          <div class="proj-row"><div><div class="proj-name">Staff IT Training</div><div class="proj-type">Training Delivery</div></div><div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap"><div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div><span class="prog-pct">30%</span><span class="tag tag-amber" style="font-size:.58rem">Scheduled</span></div></div>
+          <div style="margin-top:1rem"><button class="btn btn-ghost btn-sm" onclick="navigateTo('bookings')">+ New Booking</button></div>
+        </div>
+        <div class="dash-panel">
+          <h3>// Invoices</h3>
+          <div class="inv-row"><div><div class="inv-num">INV-2025-001</div><div class="inv-type">Web Development</div></div><div style="text-align:right"><div class="inv-amt">KES 15,000</div><span class="inv-status inv-paid">Paid</span></div></div>
+          <div class="inv-row"><div><div class="inv-num">INV-2025-002</div><div class="inv-type">Network Audit</div></div><div style="text-align:right"><div class="inv-amt">KES 8,000</div><span class="inv-status inv-paid">Paid</span></div></div>
+          <div class="inv-row"><div><div class="inv-num">INV-2025-003</div><div class="inv-type">IT Training</div></div><div style="text-align:right"><div class="inv-amt">KES 15,000</div><span class="inv-status inv-pending">Pending</span></div></div>
+        </div>
+      </div>
+      <div class="dash-2col">
+        <div class="dash-panel">
+          <h3>// Notifications</h3>
+          <div class="notif-item"><div class="notif-dot" style="background:var(--accent)"></div><div><div class="notif-text">Your website project has reached 75% completion. Review the latest build.</div><div class="notif-time">2 hours ago</div></div></div>
+          <div class="notif-item"><div class="notif-dot" style="background:var(--accent3)"></div><div><div class="notif-text">Invoice INV-2025-003 generated. Please process payment by April 30.</div><div class="notif-time">Yesterday</div></div></div>
+          <div class="notif-item"><div class="notif-dot" style="background:var(--warn)"></div><div><div class="notif-text">Your Professional subscription renews in 30 days. Manage billing here.</div><div class="notif-time">3 days ago</div></div></div>
+        </div>
+        <div class="dash-panel">
+          <h3>// Quick Actions</h3>
+          <div class="qa-grid">
+            <button class="qa-btn" onclick="navigateTo('bookings')">📅 Book a Session</button>
+            <button class="qa-btn" onclick="navigateTo('contact')">✉️ Send Message</button>
+            <button class="qa-btn" onclick="navigateTo('courses')">📚 Browse Courses</button>
+            <button class="qa-btn" onclick="toast('Files ready for download','info')">📁 Download Files</button>
+            <button class="qa-btn" onclick="toast('Support ticket raised — ref #2025-041','success')">🎫 Raise Support Ticket</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function dashTab(name, btn) {
+  document.querySelectorAll('.dpill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  toast(`Showing ${name} view`,'info');
+}
+function portalLogout() {
+  portalLoggedIn=false;
+  portalTab='login';
+  document.getElementById('siteFooter').style.display='';
+  navigateTo('home');
+  toast('Signed out successfully','success');
+}
+
+// ─────────────────────────────────────────────────────────
+// ADMIN MODE
+// ─────────────────────────────────────────────────────────
+function toggleAdminMode() {
+  if(!adminMode) {
+    const pass = prompt('Enter admin password:');
+    if(pass === null) return;
+    if(pass !== (DB.settings.adminPass || 'admin123')) {
+      toast('Incorrect password','error'); return;
+    }
+    enterAdmin();
+  } else { exitAdmin(); }
+}
+function enterAdmin() {
+  adminMode=true;
+  document.getElementById('siteView').classList.add('hidden');
+  document.getElementById('siteFooter').classList.add('hidden');
+  document.getElementById('adminView').style.display='block';
+  document.getElementById('adminFab').textContent='✕ Exit Admin';
+  loadAdminPages();
+  loadSettingsForm();
+  loadNavEditor();
+  loadMediaGrid();
+}
+function exitAdmin() {
+  adminMode=false;
+  document.getElementById('siteView').classList.remove('hidden');
+  document.getElementById('siteFooter').classList.remove('hidden');
+  document.getElementById('adminView').style.display='none';
+  document.getElementById('adminFab').textContent='⚙ Admin';
+  buildNav();
+  buildFooter();
+  renderPage(currentPage);
+}
+function openAdminTab(name, btn) {
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('admin'+name.charAt(0).toUpperCase()+name.slice(1))?.classList.add('active');
+  if(name==='settings') loadSettingsForm();
+  if(name==='nav') loadNavEditor();
+  if(name==='media') loadMediaGrid();
+}
+function backToPages() {
+  document.getElementById('adminEditor').classList.remove('active');
+  document.getElementById('adminPages').classList.add('active');
+  loadAdminPages();
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGES ADMIN
+// ─────────────────────────────────────────────────────────
+function loadAdminPages() {
+  const list = document.getElementById('adminPagesList');
+  list.innerHTML = DB.pages.map((p,i) => `
+    <div class="page-row">
+      <div class="page-row-icon">${p.icon||'📄'}</div>
+      <div class="page-row-info">
+        <div class="page-row-title">${p.title} ${p.system?'<span class="page-system-badge">System</span>':''}</div>
+        <div class="page-row-slug">/${p.slug} · layout: ${p.layout} · nav: ${p.showNav?'✓':'✗'}</div>
+      </div>
+      <div class="page-row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewPage('${p.id}')">👁 Preview</button>
+        <button class="btn btn-ghost btn-sm" onclick="editPage('${p.id}')">✏️ Edit</button>
+        ${i>0?`<button class="btn btn-ghost btn-sm" onclick="movePage('${p.id}',-1)">↑</button>`:''}
+        ${i<DB.pages.length-1?`<button class="btn btn-ghost btn-sm" onclick="movePage('${p.id}',1)">↓</button>`:''}
+        ${!p.system?`<button class="btn btn-danger btn-sm" onclick="deletePage('${p.id}')">🗑 Delete</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function openNewPageModal() {
+  openModal(`
+    <div class="modal-title">+ New Page</div>
+    <div class="form-group"><label>Page Title</label><input type="text" id="newPageTitle" placeholder="e.g. FAQ, Team, Gallery"/></div>
+    <div class="form-group"><label>Page Slug (URL)</label><input type="text" id="newPageSlug" placeholder="e.g. faq (no spaces or slashes)"/></div>
+    <div class="form-group"><label>Page Icon (emoji)</label><input type="text" id="newPageIcon" placeholder="📄" maxlength="4"/></div>
+    <div class="form-group"><label>Layout</label>
+      <select id="newPageLayout">
+        <option value="content">Standard Content</option>
+        <option value="cards">Cards Grid</option>
+        <option value="blog">Blog / Articles</option>
+        <option value="services">Services</option>
+        <option value="portfolio">Portfolio</option>
+        <option value="contact">Contact Form</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Show in Navigation</label>
+      <select id="newPageNav"><option value="1">Yes</option><option value="0">No</option></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="createPage()">Create Page</button>
+    </div>`);
+  document.getElementById('newPageTitle').addEventListener('input', function(){
+    const slug = this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    document.getElementById('newPageSlug').value = slug;
+  });
+}
+
+function createPage() {
+  const title = document.getElementById('newPageTitle').value.trim();
+  const slug = document.getElementById('newPageSlug').value.trim().replace(/[^a-z0-9-]/g,'');
+  const icon = document.getElementById('newPageIcon').value.trim()||'📄';
+  const layout = document.getElementById('newPageLayout').value;
+  const showNav = document.getElementById('newPageNav').value==='1';
+  if(!title||!slug){ toast('Title and slug are required','error'); return; }
+  if(DB.pages.find(p=>p.slug===slug)){ toast('A page with that slug already exists','error'); return; }
+  const newPage = {
+    id: slug, slug, title, subtitle: '', icon, showNav, showFooter: true,
+    layout, system: false, content: `# ${title}\n\nWrite your page content here.\n\n## Section One\n\nAdd your content using the editor.`,
+    cards: [], posts: []
+  };
+  DB.pages.push(newPage);
+  saveDB();
+  closeModal();
+  toast(`Page "${title}" created!`,'success');
+  editPage(slug);
+}
+
+function editPage(id) {
+  const page = DB.pages.find(p=>p.id===id);
+  if(!page) return;
+  editingPageId = id;
+  document.getElementById('adminPages').classList.remove('active');
+  document.getElementById('adminEditor').classList.add('active');
+  document.getElementById('editorPageTitle').textContent = `Edit: ${page.title}`;
+  document.getElementById('editorPageSlug').textContent = `/${page.slug}`;
+  document.getElementById('editTitle').value = page.title||'';
+  document.getElementById('editSubtitle').value = page.subtitle||'';
+  document.getElementById('editorArea').value = page.content||'';
+  document.getElementById('editIcon').value = page.icon||'📄';
+  document.getElementById('editCategory').value = page.category||'';
+  document.getElementById('editShowNav').value = page.showNav?'1':'0';
+  document.getElementById('editShowFooter').value = page.showFooter?'1':'0';
+  document.getElementById('editLayout').value = page.layout||'content';
+  updatePreview();
+  updateWordCount();
+}
+
+function savePage() {
+  const page = DB.pages.find(p=>p.id===editingPageId);
+  if(!page) return;
+  page.title = document.getElementById('editTitle').value.trim()||page.title;
+  page.subtitle = document.getElementById('editSubtitle').value.trim();
+  page.content = document.getElementById('editorArea').value;
+  page.icon = document.getElementById('editIcon').value.trim()||'📄';
+  page.category = document.getElementById('editCategory').value.trim();
+  page.showNav = document.getElementById('editShowNav').value==='1';
+  page.showFooter = document.getElementById('editShowFooter').value==='1';
+  page.layout = document.getElementById('editLayout').value;
+  saveDB();
+  document.getElementById('lastSaved').textContent = new Date().toLocaleTimeString();
+  toast('Page saved successfully!','success');
+  buildNav();
+}
+
+function deletePage(id) {
+  const page = DB.pages.find(p=>p.id===id);
+  if(!page||page.system){ toast('Cannot delete system pages','error'); return; }
+  if(!confirm(`Delete page "${page.title}"? This cannot be undone.`)) return;
+  DB.pages = DB.pages.filter(p=>p.id!==id);
+  saveDB();
+  toast(`Page "${page.title}" deleted`,'info');
+  loadAdminPages();
+  buildNav();
+}
+
+function movePage(id, dir) {
+  const idx = DB.pages.findIndex(p=>p.id===id);
+  const newIdx = idx+dir;
+  if(newIdx<0||newIdx>=DB.pages.length) return;
+  const tmp = DB.pages[idx];
+  DB.pages[idx] = DB.pages[newIdx];
+  DB.pages[newIdx] = tmp;
+  saveDB();
+  loadAdminPages();
+  buildNav();
+}
+
+function previewPage(id) {
+  exitAdmin();
+  navigateTo(id);
+}
+
+// ─────────────────────────────────────────────────────────
+// EDITOR TOOLS
+// ─────────────────────────────────────────────────────────
+function insertMd(before, after) {
+  const ta = document.getElementById('editorArea');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const sel = ta.value.slice(start,end);
+  const ins = before+sel+after;
+  ta.value = ta.value.slice(0,start)+ins+ta.value.slice(end);
+  ta.selectionStart = start+before.length;
+  ta.selectionEnd = start+before.length+sel.length;
+  ta.focus();
+  updatePreview();
+}
+function updatePreview() {
+  const content = document.getElementById('editorArea').value;
+  const prev = document.getElementById('previewContent');
+  if(prev) prev.innerHTML = mdToHtml(content);
+  updateWordCount();
+}
+function updateWordCount() {
+  const content = document.getElementById('editorArea').value;
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+  document.getElementById('wordCount').textContent = words;
+  document.getElementById('charCount').textContent = content.length;
+}
+function togglePreview() {
+  previewVisible = !previewVisible;
+  const panel = document.getElementById('previewPanel');
+  const btn = document.getElementById('previewToggleBtn');
+  panel.style.display = previewVisible ? 'block' : 'none';
+  btn.textContent = previewVisible ? '👁 Hide Preview' : '👁 Show Preview';
+  if(previewVisible) updatePreview();
+}
+
+// ─────────────────────────────────────────────────────────
+// SETTINGS
+// ─────────────────────────────────────────────────────────
+function loadSettingsForm() {
+  const s = DB.settings||{};
+  const fields = ['SiteName','Tagline','FooterDesc','Email','Phone','Location','Hours','HeroTagline','Cta1','Cta2'];
+  fields.forEach(f=>{
+    const el = document.getElementById('setting'+f);
+    if(el) el.value = s[f.charAt(0).toLowerCase()+f.slice(1)]||DEFAULT_DATA.settings[f.charAt(0).toLowerCase()+f.slice(1)]||'';
+  });
+  loadStatsEditor();
+}
+function loadStatsEditor() {
+  const stats = DB.stats||DEFAULT_DATA.stats;
+  document.getElementById('statsEditor').innerHTML = stats.map((st,i)=>`
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <input type="text" value="${st.num}" placeholder="12+" style="width:70px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:7px 9px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:.82rem;outline:none" id="statNum${i}" oninput="previewStats()"/>
+      <input type="text" value="${st.lbl}" placeholder="Web Apps" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:7px 9px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:.82rem;outline:none" id="statLbl${i}" oninput="previewStats()"/>
+      <button class="btn btn-danger btn-sm" style="flex-shrink:0" onclick="removeStat(${i})">✕</button>
+    </div>`).join('');
+}
+function addStat() {
+  DB.stats = DB.stats||[];
+  DB.stats.push({num:'New',lbl:'Stat'});
+  loadStatsEditor();
+}
+function removeStat(i) {
+  DB.stats.splice(i,1);
+  loadStatsEditor();
+}
+function previewStats() {
+  const n = document.querySelectorAll('[id^=statNum]').length;
+  for(let i=0;i<n;i++){
+    const num = document.getElementById('statNum'+i)?.value;
+    const lbl = document.getElementById('statLbl'+i)?.value;
+    if(DB.stats[i]){ DB.stats[i].num=num; DB.stats[i].lbl=lbl; }
+  }
+}
+function saveSettings(type) {
+  const s = DB.settings||{};
+  if(type==='identity'){
+    s.siteName = document.getElementById('settingSiteName').value.trim();
+    s.tagline = document.getElementById('settingTagline').value.trim();
+    s.footerDesc = document.getElementById('settingFooterDesc').value.trim();
+    document.title = s.siteName||'e-smart';
+  }
+  if(type==='contact'){
+    s.email = document.getElementById('settingEmail').value.trim();
+    s.phone = document.getElementById('settingPhone').value.trim();
+    s.location = document.getElementById('settingLocation').value.trim();
+    s.hours = document.getElementById('settingHours').value.trim();
+  }
+  if(type==='hero'){
+    s.heroTagline = document.getElementById('settingHeroTagline').value.trim();
+    s.cta1 = document.getElementById('settingCta1').value.trim();
+    s.cta2 = document.getElementById('settingCta2').value.trim();
+  }
+  if(type==='stats'){
+    previewStats();
+    // already updated in DB.stats
+  }
+  DB.settings = s;
+  saveDB();
+  toast('Settings saved!','success');
+}
+function changeAdminPass() {
+  const cur = document.getElementById('settingAdminPass').value;
+  const nw = document.getElementById('settingNewPass').value;
+  if(cur !== (DB.settings.adminPass||'admin123')){ toast('Current password incorrect','error'); return; }
+  if(nw.length < 4){ toast('New password must be at least 4 characters','error'); return; }
+  DB.settings.adminPass = nw;
+  saveDB();
+  document.getElementById('settingAdminPass').value='';
+  document.getElementById('settingNewPass').value='';
+  toast('Admin password changed!','success');
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'esmart-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  toast('Site data exported!','success');
+}
+function importData(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if(!data.pages||!data.settings) throw new Error('Invalid');
+      DB = data; saveDB();
+      toast('Site data imported!','success');
+      loadSettingsForm(); loadAdminPages(); buildNav(); buildFooter();
+    } catch(err) { toast('Invalid backup file','error'); }
+  };
+  reader.readAsText(file);
+}
+function resetSite() {
+  DB = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  saveDB();
+  toast('Site reset to defaults','info');
+  loadAdminPages(); loadSettingsForm(); loadNavEditor(); loadMediaGrid();
+  buildNav(); buildFooter();
+}
+
+// ─────────────────────────────────────────────────────────
+// NAV EDITOR
+// ─────────────────────────────────────────────────────────
+function loadNavEditor() {
+  const navPages = DB.pages.filter(p=>p.showNav);
+  const list = document.getElementById('navEditorList');
+  const preview = document.getElementById('navPreview');
+  if(!list||!preview) return;
+  list.innerHTML = navPages.map((p,i)=>`
+    <div class="nav-item-row" draggable="true">
+      <span class="drag-handle">⠿</span>
+      <span class="nav-item-label">${p.icon} ${p.title}</span>
+      <span class="nav-item-slug">/${p.slug}</span>
+      <button class="btn btn-ghost btn-sm" style="font-size:.65rem" onclick="toggleNavItem('${p.id}')">Hide</button>
+    </div>`).join('');
+  preview.innerHTML = navPages.map(p=>`<span style="font-size:.68rem;color:var(--text2);padding:4px 8px;border-right:1px solid var(--border)">${p.title}</span>`).join('');
+}
+function toggleNavItem(id) {
+  const p = DB.pages.find(pg=>pg.id===id);
+  if(p){ p.showNav=!p.showNav; saveDB(); loadNavEditor(); buildNav(); toast(`"${p.title}" ${p.showNav?'shown in':'hidden from'} navigation`,'info'); }
+}
+
+// ─────────────────────────────────────────────────────────
+// MEDIA
+// ─────────────────────────────────────────────────────────
+function loadMediaGrid() {
+  const grid = document.getElementById('mediaGrid');
+  if(!grid) return;
+  grid.innerHTML = (DB.media||[]).map((m,i)=>`
+    <div class="media-item" onclick="copyMedia('${m.value}')">
+      <div class="media-thumb">${m.value}</div>
+      <div class="media-name">${m.name}</div>
+    </div>`).join('');
+}
+function openMediaModal() {
+  openModal(`
+    <div class="modal-title">+ Add Media</div>
+    <div class="form-group"><label>Name / Label</label><input type="text" id="mediaName" placeholder="e.g. Star Icon"/></div>
+    <div class="form-group"><label>Emoji or Image URL</label><input type="text" id="mediaValue" placeholder="⭐ or https://..."/></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="addMedia()">Add</button>
+    </div>`);
+}
+function addMedia() {
+  const name = document.getElementById('mediaName').value.trim();
+  const value = document.getElementById('mediaValue').value.trim();
+  if(!name||!value){ toast('Name and value required','error'); return; }
+  DB.media = DB.media||[];
+  DB.media.push({ id:'m'+Date.now(), name, type: value.startsWith('http')?'image':'emoji', value });
+  saveDB(); loadMediaGrid(); closeModal();
+  toast('Media added!','success');
+}
+function copyMedia(val) {
+  navigator.clipboard.writeText(val).then(()=>toast(`Copied: ${val}`,'info')).catch(()=>toast(`Value: ${val}`,'info'));
+}
+
+// ─────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────
+loadDB();
+buildNav();
+buildFooter();
+navigateTo('home');
+</script>
+</body>
+</html>
